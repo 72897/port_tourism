@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
 import tours from "./data";
-import { planSummary, planText, selectTours } from "./trips";
+import * as trips from "./trips";
+
+const { planSummary, planText, selectTours } = trips;
 
 const options = { query: "", sort: "", budget: Infinity, savedOnly: false, saved: [], hidden: [] };
 const names = (change) => selectTours(tours, { ...options, ...change }).map((tour) => tour.name);
@@ -26,4 +28,16 @@ test("the plan adds up", () => {
   const plan = planSummary(tours, { 1: 2, 3: 1, 4: 0 });
   expect(plan.total).toBe(35758 * 2 + 29695);
   expect(planText(plan)).toContain("Agra: 2 x \u20b935,758 = \u20b971,516");
+});
+test("a group of five gets 5% off, four people do not", () => {
+  const [four, five] = [4, 5].map((people) => planSummary(tours, { 1: people }));
+  expect(four.total).toBe(35758 * 4);
+  expect(five.lines[0].saving).toBe(Math.round(35758 * 5 * 0.05));
+  expect(five.total).toBe(35758 * 5 - five.lines[0].saving);
+  expect(planText(five)).toContain("group discount");
+});
+test("the budget message", () => {
+  expect(trips.budgetText(900, 1000)).toBe("\u20b9100 left of your budget");
+  expect(trips.budgetText(1500, 1000)).toBe("\u20b9500 over your budget");
+  expect(trips.budgetText(1500, 0)).toBe("");
 });

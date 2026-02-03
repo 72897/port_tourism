@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { formatPrice, planText } from "../trips";
+import { budgetText, formatPrice, planText } from "../trips";
 
-const Plan = ({ summary, onChange }) => {
+const Plan = ({ summary, budget, onBudget, onChange }) => {
   const [message, setMessage] = useState("");
   if (summary.lines.length === 0) return null;
 
@@ -33,10 +33,20 @@ const Plan = ({ summary, onChange }) => {
               +
             </button>
           </span>
-          <span>{formatPrice(line.cost)}</span>
+          <span>
+            {formatPrice(line.cost)}
+            {line.saving > 0 && <small> (group discount {formatPrice(line.saving)})</small>}
+          </span>
         </div>
       ))}
       <p className="plan-total">Total: {formatPrice(summary.total)}</p>
+      <p>
+        <label>
+          Budget for everybody{" "}
+          <input type="number" min="0" step="1000" value={budget || ""} onChange={(event) => onBudget(Math.max(0, Number(event.target.value)))} />
+        </label>{" "}
+        <strong role="status">{budgetText(summary.total, budget)}</strong>
+      </p>
       <button className="btn" onClick={copy}>Copy plan</button> <span role="status">{message}</span>
     </section>
   );

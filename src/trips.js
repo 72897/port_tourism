@@ -16,18 +16,30 @@ export function selectTours(tours, { query, sort, budget, savedOnly, saved, hidd
   return list;
 }
 
+export const GROUP = { size: 5, discount: 0.05 };
+
 /** plan is { [tourId]: number of travellers } */
 export function planSummary(tours, plan) {
   const lines = tours
     .filter((tour) => plan[tour.id] > 0)
-    .map((tour) => ({ ...tour, people: plan[tour.id], cost: tour.price * plan[tour.id] }));
+    .map((tour) => {
+      const people = plan[tour.id];
+      const saving = people >= GROUP.size ? Math.round(tour.price * people * GROUP.discount) : 0;
+      return { ...tour, people, saving, cost: tour.price * people - saving };
+    });
   return { lines, total: lines.reduce((sum, line) => sum + line.cost, 0) };
 }
 
 export function planText({ lines, total }) {
   return [
     "My trip plan",
-    ...lines.map((line) => `${line.name}: ${line.people} x ${formatPrice(line.price)} = ${formatPrice(line.cost)}`),
+    ...lines.map((line) => `${line.name}: ${line.people} x ${formatPrice(line.price)}${line.saving ? ` - ${formatPrice(line.saving)} group discount` : ""} = ${formatPrice(line.cost)}`),
     `Total: ${formatPrice(total)}`,
   ].join("\n");
+}
+
+export function budgetText(total, budget) {
+  if (!(budget > 0)) return "";
+  if (total > budget) return `${formatPrice(total - budget)} over your budget`;
+  return `${formatPrice(budget - total)} left of your budget`;
 }

@@ -12,6 +12,7 @@ const App = () => {
   const [saved, setSaved] = useStored("savedTours", []);
   const [hidden, setHidden] = useStored("hiddenTours", []);
   const [plan, setPlan] = useStored("tripPlan", {});
+  const [budget, setBudget] = useStored("tripBudget", 0);
   const [filters, setFilters] = useState({ query: "", sort: "", budget: highest, savedOnly: false });
 
   const tours = useMemo(() => selectTours(data, { ...filters, saved, hidden }), [filters, saved, hidden]);
@@ -27,7 +28,7 @@ const App = () => {
         savedCount={saved.length}
         onChange={(change) => setFilters((prev) => ({ ...prev, ...change }))}
       />
-      <Plan summary={planSummary(data, plan)} onChange={(id, people) => setPlan((prev) => ({ ...prev, [id]: people }))} />
+      <Plan summary={planSummary(data, plan)} budget={budget} onBudget={setBudget} onChange={(id, people) => setPlan((prev) => ({ ...prev, [id]: people }))} />
 
       {tours.length === 0 && <p className="empty">No tours to show</p>}
       <Tours

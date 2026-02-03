@@ -17,6 +17,7 @@ People who plan a trip compare tours in many browser tabs and add the prices by 
 - Search, sorting and a budget limit
 - Hide tours and save favourites
 - Trip plan with number of people and total cost
+- 5% group discount from five people
 - Copy the plan as text to share it
 
 ## Built with
