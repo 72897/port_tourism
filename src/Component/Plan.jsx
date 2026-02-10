@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { budgetText, formatPrice, planText } from "../trips";
 
-const Plan = ({ summary, budget, onBudget, onChange }) => {
+const Plan = ({ summary, budget, onBudget, onChange, onClear }) => {
   const [message, setMessage] = useState("");
   if (summary.lines.length === 0) return null;
 
@@ -47,7 +47,8 @@ const Plan = ({ summary, budget, onBudget, onChange }) => {
         </label>{" "}
         <strong role="status">{budgetText(summary.total, budget)}</strong>
       </p>
-      <button className="btn" onClick={copy}>Copy plan</button> <span role="status">{message}</span>
+      <button className="btn" onClick={copy}>Copy plan</button>{" "}
+      <button className="btnRed" onClick={onClear}>Empty plan</button> <span role="status">{message}</span>
     </section>
   );
 };
