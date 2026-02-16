@@ -43,3 +43,15 @@ export function budgetText(total, budget) {
   if (total > budget) return `${formatPrice(total - budget)} over your budget`;
   return `${formatPrice(budget - total)} left of your budget`;
 }
+
+/** { 1: 2, 3: 1 } <-> "1x2,3x1" */
+export const encodePlan = (plan) =>
+  Object.entries(plan).filter(([, people]) => people > 0).map(([id, people]) => `${id}x${people}`).join(",");
+
+export function decodePlan(text, tours) {
+  const plan = {};
+  for (const [, id, people] of (text ?? "").matchAll(/(?:^|,)(\d+)x(\d+)(?=,|$)/g)) {
+    if (tours.some((tour) => tour.id === Number(id))) plan[id] = Math.min(20, Number(people));
+  }
+  return plan;
+}

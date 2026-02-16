@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { budgetText, formatPrice, planText } from "../trips";
 
-const Plan = ({ summary, budget, onBudget, onChange, onClear }) => {
+const Plan = ({ summary, link, budget, onBudget, onChange, onClear }) => {
   const [message, setMessage] = useState("");
   if (summary.lines.length === 0) return null;
 
-  async function copy() {
+  async function copy(text) {
     try {
-      await navigator.clipboard.writeText(planText(summary));
+      await navigator.clipboard.writeText(text);
       setMessage("Copied");
     } catch {
       setMessage("Your browser did not allow copying");
@@ -47,7 +47,8 @@ const Plan = ({ summary, budget, onBudget, onChange, onClear }) => {
         </label>{" "}
         <strong role="status">{budgetText(summary.total, budget)}</strong>
       </p>
-      <button className="btn" onClick={copy}>Copy plan</button>{" "}
+      <button className="btn" onClick={() => copy(planText(summary))}>Copy plan</button>{" "}
+      <button className="btn" onClick={() => copy(link)}>Copy link</button>{" "}
       <button className="btnRed" onClick={onClear}>Empty plan</button> <span role="status">{message}</span>
     </section>
   );

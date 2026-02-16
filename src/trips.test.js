@@ -41,3 +41,10 @@ test("the budget message", () => {
   expect(trips.budgetText(1500, 1000)).toBe("\u20b9500 over your budget");
   expect(trips.budgetText(1500, 0)).toBe("");
 });
+test("a plan survives the way through a link", () => {
+  const plan = { 1: 2, 3: 6, 4: 0 };
+  expect(trips.encodePlan(plan)).toBe("1x2,3x6");
+  expect(trips.decodePlan("1x2,3x6", tours)).toEqual({ 1: 2, 3: 6 });
+  expect(trips.decodePlan("999x1,1x500,ax2", tours)).toEqual({ 1: 20 });
+  expect(trips.decodePlan(null, tours)).toEqual({});
+});

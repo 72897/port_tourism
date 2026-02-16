@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import data from "./data.js";
 import Filters from "./Component/Filters";
 import Plan from "./Component/Plan";
 import Tours from "./Component/Tours";
-import { planSummary, selectTours } from "./trips";
+import { decodePlan, encodePlan, planSummary, selectTours } from "./trips";
 import useStored from "./useStored";
 
 const highest = Math.max(...data.map((tour) => tour.price));
@@ -13,6 +13,10 @@ const App = () => {
   const [hidden, setHidden] = useStored("hiddenTours", []);
   const [plan, setPlan] = useStored("tripPlan", {});
   const [budget, setBudget] = useStored("tripBudget", 0);
+  const [shared, setShared] = useState(() => decodePlan(new URLSearchParams(window.location.search).get("plan"), data));
+
+  useEffect(() => window.history.replaceState(null, "", window.location.pathname), []);
+
   const [filters, setFilters] = useState({ query: "", sort: "", budget: highest, savedOnly: false });
 
   const tours = useMemo(() => selectTours(data, { ...filters, saved, hidden }), [filters, saved, hidden]);
@@ -28,7 +32,14 @@ const App = () => {
         savedCount={saved.length}
         onChange={(change) => setFilters((prev) => ({ ...prev, ...change }))}
       />
-      <Plan summary={planSummary(data, plan)} budget={budget} onBudget={setBudget} onClear={() => setPlan({})} onChange={(id, people) => setPlan((prev) => ({ ...prev, [id]: people }))} />
+      {Object.keys(shared).length > 0 && (
+        <section className="plan" aria-label="Shared plan">
+          <p>Somebody shared a plan with you: {planSummary(data, shared).lines.map((line) => `${line.name} (${line.people})`).join(", ")}</p>
+          <button className="btn" onClick={() => { setPlan(shared); setShared({}); }}>Use this plan</button>{" "}
+          <button className="btn" onClick={() => setShared({})}>Keep mine</button>
+        </section>
+      )}
+      <Plan link={`${window.location.origin}${window.location.pathname}?plan=${encodePlan(plan)}`} summary={planSummary(data, plan)} budget={budget} onBudget={setBudget} onClear={() => setPlan({})} onChange={(id, people) => setPlan((prev) => ({ ...prev, [id]: people }))} />
 
       {tours.length === 0 && <p className="empty">No tours to show</p>}
       <Tours
