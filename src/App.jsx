@@ -11,6 +11,7 @@ const highest = Math.max(...data.map((tour) => tour.price));
 const App = () => {
   const [saved, setSaved] = useStored("savedTours", []);
   const [hidden, setHidden] = useStored("hiddenTours", []);
+  const [visited, setVisited] = useStored("visitedTours", []);
   const [plan, setPlan] = useStored("tripPlan", {});
   const [budget, setBudget] = useStored("tripBudget", 0);
   const [shared, setShared] = useState(() => decodePlan(new URLSearchParams(window.location.search).get("plan"), data));
@@ -20,12 +21,12 @@ const App = () => {
   const [filters, setFilters] = useState({ query: "", sort: "", budget: highest, savedOnly: false });
 
   const tours = useMemo(() => selectTours(data, { ...filters, saved, hidden }), [filters, saved, hidden]);
-  const toggleSaved = (id) =>
-    setSaved((prev) => (prev.includes(id) ? prev.filter((tourId) => tourId !== id) : [...prev, id]));
+  const toggle = (id) => (prev) => (prev.includes(id) ? prev.filter((tourId) => tourId !== id) : [...prev, id]);
 
   return (
     <main className="container">
       <h1 className="title">Tour With Kunal</h1>
+      {visited.length > 0 && <p className="empty">You have been to {visited.length} of {data.length} places</p>}
       <Filters
         filters={filters}
         highest={highest}
@@ -46,7 +47,9 @@ const App = () => {
         tours={tours}
         saved={saved}
         plan={plan}
-        onSave={toggleSaved}
+        visited={visited}
+        onSave={(id) => setSaved(toggle(id))}
+        onVisited={(id) => setVisited(toggle(id))}
         onHide={(id) => setHidden((prev) => [...prev, id])}
         onPlan={(id) => setPlan((prev) => ({ ...prev, [id]: 1 }))}
       />

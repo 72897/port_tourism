@@ -3,7 +3,7 @@ import { formatPrice } from "../trips";
 
 const SHORT = 200;
 
-function Card({ tour, isSaved, isPlanned, onSave, onHide, onPlan }) {
+function Card({ tour, isSaved, isVisited, isPlanned, onSave, onVisited, onHide, onPlan }) {
   const [open, setOpen] = useState(false);
   const { name, image, price } = tour;
   const info = tour.info.trim();
@@ -26,6 +26,7 @@ function Card({ tour, isSaved, isPlanned, onSave, onHide, onPlan }) {
       </div>
       <div className="actions">
         <button className="btn" onClick={onSave} aria-pressed={isSaved}>{isSaved ? "In wishlist" : "Add to wishlist"}</button>
+        <button className="btn" onClick={onVisited} aria-pressed={isVisited}>{isVisited ? "Visited \u2713" : "I have been here"}</button>
         <button className="btn" onClick={onPlan} disabled={isPlanned}>{isPlanned ? "In your plan" : "Plan this trip"}</button>
         <button className="btnRed" onClick={onHide}>Not Interested</button>
       </div>
