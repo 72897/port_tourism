@@ -7,20 +7,20 @@
 body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   width: 100%;
-  height: 100vh;
 }
 
 .container {
   display: flex;
-  justify-content: center;
-  flex-flow: row wrap;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 2rem;
 }
 
 .title {
   border: 7px dashed #0111a0;
   border-radius: 20px;
-  font-size: 3rem;
-  margin: 6vh;
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  margin: 5vh 1rem 3vh;
   padding: 1vh 5vw;
 }
 
@@ -34,8 +34,7 @@ body {
 }
 
 .card {
-  width: 400px;
-  height: max-content;
+  width: min(400px, calc(100vw - 2rem));
   margin: 1rem;
   padding: 1rem;
   display: flex;
@@ -47,7 +46,8 @@ body {
 }
 
 .image {
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
   aspect-ratio: 1/1;
   object-fit: cover;
 }
@@ -57,7 +57,7 @@ body {
 }
 
 .tour-price {
-  color: #1faa59;
+  color: #147a3f;
   font-size: 1.3rem;
 }
 
@@ -66,46 +66,104 @@ body {
 }
 
 .read-more {
-  color: #12b8c8;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #0a7682;
   text-transform: capitalize;
   cursor: pointer;
 }
 
+.actions {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn,
 .btnRed {
-  text-align: center;
-  color: white;
-  margin-top: 18px;
-  padding: 10px 80px;
-  border: 1px solid #b4161b;
+  padding: 10px 16px;
+  border: 1px solid #0111a0;
+  border-radius: 6px;
+  background: #fff;
+  color: #0111a0;
+  font: inherit;
   cursor: pointer;
-  font-size: 18px;
-  font-weight: bold;
-  background: #b4161b21;
-  transition: all 0.5ms;
-  color: black;
+}
+
+.btn:hover:enabled,
+.btn[aria-pressed="true"] {
+  background: #0111a0;
+  color: #fff;
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.btnRed {
+  border-color: #b4161b;
+  color: #b4161b;
 }
 
 .btnRed:hover {
-  background-color: red;
-  color: white;
+  background: #b4161b;
+  color: #fff;
 }
 
-.refresh {
-  height: 100vh;
+.filters {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   align-items: center;
-  flex-direction: column;
+  justify-content: center;
+  padding: 0 1rem 1rem;
 }
 
-.btn-white {
-  margin-top: 18px;
-  padding: 10px 80px;
-  border: 1px solid white;
+.filters input[type="search"],
+.filters select {
+  padding: 10px;
+  font: inherit;
 }
 
-.btn-white:hover {
-  background-color: #fff;
-  color: #000;
-  transition: all 0.2s;
+.filters input[type="search"] {
+  width: min(320px, 100%);
+}
+
+.filters input[type="range"] {
+  display: block;
+  width: 100%;
+}
+
+.plan {
+  width: min(640px, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 2px solid #0111a0;
+  border-radius: 10px;
+}
+
+.plan-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.people button {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin: 0 0.4rem;
+}
+
+.plan-total {
+  margin: 1rem 0;
+  font-weight: bold;
+}
+
+.empty {
+  margin: 3rem;
 }
